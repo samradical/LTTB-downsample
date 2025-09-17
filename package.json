@@ -1,0 +1,60 @@
+{
+  "name": "lttb-downsample",
+  "version": "1.0.0",
+  "description": "A modern, high-performance TypeScript implementation of the Largest-Triangle-Three-Buckets (LTTB) downsampling algorithm",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest --run",
+    "test:coverage": "vitest --coverage",
+    "bench": "vitest bench",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "lttb",
+    "downsampling",
+    "data-reduction",
+    "time-series",
+    "visualization",
+    "performance",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "eslint": "^8.57.0",
+    "rimraf": "^5.0.7",
+    "tsup": "^8.1.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samradical/LTTB-downsample.git"
+  },
+  "bugs": {
+    "url": "https://github.com/samradical/LTTB-downsample/issues"
+  },
+  "homepage": "https://github.com/samradical/LTTB-downsample#readme"
+}
